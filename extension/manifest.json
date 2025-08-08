@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "AskWayne",
+  "version": "1.1.0",
+  "description": "Side panel for VIN, serial number, and part lookups.",
+  "author": "Your Company",
+  
+  "icons": {
+     "128": "icons/icon128.png"
+  },
+  
+  "permissions": [
+    "sidePanel", 
+    "tabs", 
+    "activeTab", 
+    "scripting",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "https://func-vendorsearch-dotnet.azurewebsites.net/*",
+    "https://wps-vendorsearch.webpubsub.azure.com/*",
+    "https://vpic.nhtsa.dot.gov/*",
+    "https://parts.cat.com/*",
+    "https://parts.cummins.com/*",
+    "https://signin.johndeere.com/*",
+    "https://jdpsproductdata.deere.com/*",
+    "https://exceleratorparts.com/*",
+    "https://sso.paccar.net/*",
+    "https://rmi.paccar.net/*",
+    "https://se.deutzusa.com/*",
+    "https://se.deutzusa.com/deutz/*",	
+    "https://login.na.ciam.daimlertruck.com/*" 
+  ],
+  
+  "background": { 
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  
+  "action": { 
+    "default_title": "Open AskWayne",
+    "default_icon": "icons/icon128.png"
+  },
+  
+  "side_panel": { 
+    "default_path": "panel.html" 
+  },
+  
+  "commands": {
+    "_execute_action": { 
+      "suggested_key": { 
+        "default": "Ctrl+Shift+V" 
+      },
+      "description": "Open AskWayne Panel"
+    }
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor-scripts/*.js", "vendorSearchService.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

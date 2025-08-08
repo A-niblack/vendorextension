@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Vendor Lookup Browser Extension",
+  "version": "1.0.0",
+  "description": "Browser-based vendor serial/VIN lookup with transparent automation",
+  "author": "Your Company",
+  
+  "permissions": [
+    "sidePanel", 
+    "tabs", 
+    "activeTab", 
+    "scripting",
+    "storage"
+  ],
+  
+    "host_permissions": [
+    "https://vendor-browser-function-app.azurewebsites.net/*",
+    "https://vpic.nhtsa.dot.gov/*",
+    "https://parts.cat.com/*",
+    "https://parts.cummins.com/*",
+    "https://signin.johndeere.com/*",
+    "https://jdpsproductdata.deere.com/*",
+    "https://exceleratorparts.com/*",
+    "https://sso.paccar.net/*",
+    "https://rmi.paccar.net/*",
+    "https://se.deutzusa.com/*",
+    "https://se.deutzusa.com/deutz/*",	
+    "https://login.na.ciam.daimlertruck.com/*" 
+  ],
+  
+  "background": { 
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  
+  "action": { 
+    "default_title": "Open Vendor Lookup"
+  },
+  
+  "side_panel": { 
+    "default_path": "panel.html" 
+  },
+  
+  "commands": {
+    "_execute_action": { 
+      "suggested_key": { 
+        "default": "Ctrl+Shift+V" 
+      },
+      "description": "Open Vendor Lookup Panel"
+    }
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor-scripts/*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

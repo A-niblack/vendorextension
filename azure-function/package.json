@@ -1,0 +1,19 @@
+﻿{
+  "name": "vendor-browser-function-app",
+  "version": "1.0.0",
+  "description": "Independent Azure Function for Vendor Lookup Browser Extension",
+  "main": "index.js",
+  "scripts": {
+    "start": "func start",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@azure/identity": "^4.0.1",
+    "@azure/keyvault-secrets": "^4.8.0",
+    "node-fetch": "^2.6.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
